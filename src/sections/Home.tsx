@@ -2,12 +2,14 @@ import { AccentSwitch } from '../components/home/AccentSwitch'
 import { GooeyTextLoop } from '../components/home/GooeyTextLoop'
 import { AnimatedText } from '../components/shared/AnimatedText'
 import { useLanguage } from '../context/LanguageContext'
+import { useSectionTracking } from '../hooks/useSectionTracking'
 
 export function Home() {
   const { t } = useLanguage()
+  const sectionRef = useSectionTracking('home')
 
   return (
-    <section id="top" className="min-h-screen w-full flex flex-col justify-center pt-28 sm:pt-32 pb-8">
+    <section ref={sectionRef} id="top" className="min-h-screen w-full flex flex-col justify-center pt-28 sm:pt-32 pb-8">
 
       <div className="relative flex flex-col justify-center w-[92%] sm:w-[90%] md:w-[85%] lg:w-[80%] xl:w-[75%] 2xl:w-[70%] mx-auto [container-type:inline-size]">
 

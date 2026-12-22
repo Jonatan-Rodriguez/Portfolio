@@ -4,6 +4,7 @@ import emailjs from '@emailjs/browser'
 import { isValidName, isValidEmail, isValidMessage, MESSAGE_MAX_LENGTH } from '../../utils/validators'
 import { useLanguage } from '../../context/LanguageContext'
 import { AnimatedText } from '../shared/AnimatedText'
+import { trackEvent } from '../../utils/analytics'
 
 interface ContactFormProps {
   title?: string
@@ -92,6 +93,7 @@ export function ContactForm({ title, subtitle, onSuccess, variant = 'default' }:
       )
 
       setSent(true)
+      trackEvent('contact_submit')
       setName('')
       setEmail('')
       setMessage('')
@@ -222,6 +224,12 @@ export function ContactForm({ title, subtitle, onSuccess, variant = 'default' }:
               target="_blank"
               rel="noreferrer"
               aria-label="GitHub"
+              onClick={() =>
+                trackEvent('social_click', {
+                  network: 'github',
+                  location: isModal ? 'contact_modal' : 'contact_section',
+                })
+              }
               className="relative overflow-hidden flex justify-center items-center w-11 h-11 rounded-xl text-ink/70 dark:text-white/70 bg-transparent border border-ink/20 dark:border-white/20 transition-all duration-300 hover:shadow-lg hover:text-white dark:hover:text-white hover:border-transparent dark:hover:border-transparent"
             >
               <div className="absolute bottom-0 left-0 w-full h-0 bg-[#24262a] transition-all duration-300 group-hover:h-full z-0"></div>
@@ -248,6 +256,12 @@ export function ContactForm({ title, subtitle, onSuccess, variant = 'default' }:
               target="_blank"
               rel="noreferrer"
               aria-label="LinkedIn"
+              onClick={() =>
+                trackEvent('social_click', {
+                  network: 'linkedin',
+                  location: isModal ? 'contact_modal' : 'contact_section',
+                })
+              }
               className="relative overflow-hidden flex justify-center items-center w-11 h-11 rounded-xl text-ink/70 dark:text-white/70 bg-transparent border border-ink/20 dark:border-white/20 transition-all duration-300 hover:shadow-lg hover:text-white dark:hover:text-white hover:border-transparent dark:hover:border-transparent"
             >
               <div className="absolute bottom-0 left-0 w-full h-0 bg-[#0274b3] transition-all duration-300 group-hover:h-full z-0"></div>

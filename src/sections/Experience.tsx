@@ -2,13 +2,15 @@ import { experienceByLang } from '../data/experience'
 import { ExperienceCard } from '../components/experience/ExperienceCard'
 import { AnimatedText } from '../components/shared/AnimatedText'
 import { useLanguage } from '../context/LanguageContext'
+import { useSectionTracking } from '../hooks/useSectionTracking'
 
 export function Experience() {
   const { t, lang } = useLanguage()
   const experience = experienceByLang[lang]
+  const sectionRef = useSectionTracking('experience')
 
   return (
-    <section id="experience" className="w-full flex flex-col justify-center py-20 sm:py-28">
+    <section ref={sectionRef} id="experience" className="w-full flex flex-col justify-center py-20 sm:py-28">
       <div className="w-[92%] sm:w-[90%] md:w-[85%] lg:w-[80%] xl:w-[75%] 2xl:w-[70%] max-w-4xl mx-auto">
         <p className="text-accent font-semibold text-sm tracking-wide uppercase text-center">
           <AnimatedText text={t.experience.eyebrow} />

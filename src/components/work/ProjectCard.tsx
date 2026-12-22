@@ -2,6 +2,7 @@ import { motion } from 'framer-motion'
 import type { Project } from '../../data/projects'
 import { AnimatedText } from '../shared/AnimatedText' // Ajusta el path
 import { useLanguage } from '../../context/LanguageContext'
+import { trackEvent } from '../../utils/analytics'
 
 interface ProjectCardProps {
   project: Project
@@ -58,6 +59,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
             href={project.demoUrl}
             target="_blank"
             rel="noreferrer"
+            onClick={() => trackEvent('project_click', { project_name: project.id, link_type: 'demo' })}
             className="flex-1 text-center rounded-full bg-paper text-ink text-sm font-bold px-4 py-2.5 hover:opacity-80 transition-opacity"
           >
             <AnimatedText text={t.work.demoBtn} />
@@ -67,6 +69,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
             href={project.repoUrl}
             target="_blank"
             rel="noreferrer"
+            onClick={() => trackEvent('project_click', { project_name: project.id, link_type: 'code' })}
             className="flex-1 text-center rounded-full bg-ink text-paper text-sm font-bold px-4 py-2.5 hover:opacity-80 transition-opacity"
           >
             <AnimatedText text={t.work.repoBtn} />

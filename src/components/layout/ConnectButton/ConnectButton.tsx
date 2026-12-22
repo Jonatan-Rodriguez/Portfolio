@@ -3,6 +3,7 @@ import './ConnectButton.css'
 import { ContactModal } from '../../contact/ContactModal'
 import { useLanguage } from '../../../context/LanguageContext'
 import { AnimatedText } from '../../shared/AnimatedText'
+import { trackEvent } from '../../../utils/analytics'
 
 export function ConnectButton({ className = '' }: { className?: string }) {
   const [open, setOpen] = useState(false)
@@ -10,7 +11,14 @@ export function ConnectButton({ className = '' }: { className?: string }) {
 
   return (
     <>
-      <button type="button" onClick={() => setOpen(true)} className={`connect-btn ${className}`}>
+      <button
+        type="button"
+        onClick={() => {
+          trackEvent('contact_open')
+          setOpen(true)
+        }}
+        className={`connect-btn ${className}`}
+      >
         <div className="connect-btn__line"></div>
         <div className="connect-btn__line"></div>
         <span className="connect-btn__text">

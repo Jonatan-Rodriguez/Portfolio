@@ -4,13 +4,16 @@ import { skills } from '../data/skills'
 import { SkillBadge } from '../components/about/SkillBadge'
 import { AnimatedText } from '../components/shared/AnimatedText'
 import { useLanguage } from '../context/LanguageContext'
+import { useSectionTracking } from '../hooks/useSectionTracking'
+import { trackEvent } from '../utils/analytics'
 import cvFile from '../assets/pdf/cv-jonatan-rodriguez.pdf'
 
 export function About() {
   const { t } = useLanguage()
+  const sectionRef = useSectionTracking('about')
 
   return (
-    <section id="about" className="min-h-screen w-full flex flex-col justify-center py-16">
+    <section ref={sectionRef} id="about" className="min-h-screen w-full flex flex-col justify-center py-16">
 
       <div className="w-[92%] sm:w-[90%] md:w-[85%] lg:w-[80%] xl:w-[75%] 2xl:w-[70%] mx-auto flex flex-col justify-center items-center">
 
@@ -55,6 +58,7 @@ export function About() {
             download="CV_Jonatan_Rodriguez.pdf"
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackEvent('cv_download')}
             className="group relative inline-block overflow-hidden rounded-[50px] border-2 border-accent px-[40px] pb-[13px] pt-[14px] font-sans font-semibold text-white transition-colors duration-300 hover:text-black dark:hover:text-white"
           >
             <div className="absolute -bottom-[5px] -left-[5px] -right-[5px] z-0 h-[111%] bg-accent transition-all duration-300 ease-in-out group-hover:h-[11%]" />
@@ -77,6 +81,7 @@ export function About() {
               href="https://github.com/Jonatan-Rodriguez"
               target="_blank"
               rel="noreferrer"
+              onClick={() => trackEvent('social_click', { network: 'github', location: 'about' })}
               className="group relative flex flex-col items-center"
             >
               <div className="absolute -top-11 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-ink dark:bg-paper text-paper dark:text-ink text-xs font-medium px-2.5 py-1 opacity-0 -translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 pointer-events-none">

@@ -2,13 +2,15 @@ import { educationByLang } from '../data/education'
 import { EducationCard } from '../components/education/EducationCard'
 import { AnimatedText } from '../components/shared/AnimatedText'
 import { useLanguage } from '../context/LanguageContext'
+import { useSectionTracking } from '../hooks/useSectionTracking'
 
 export function Education() {
   const { t, lang } = useLanguage()
   const education = educationByLang[lang]
+  const sectionRef = useSectionTracking('education')
 
   return (
-    <section id="formacion" className="w-full flex flex-col justify-center py-20 sm:py-28">
+    <section ref={sectionRef} id="formacion" className="w-full flex flex-col justify-center py-20 sm:py-28">
       <div className="w-[92%] sm:w-[90%] md:w-[85%] lg:w-[80%] xl:w-[75%] 2xl:w-[70%] max-w-4xl mx-auto">
 
         <p className="text-accent font-semibold text-sm tracking-wide uppercase text-center">

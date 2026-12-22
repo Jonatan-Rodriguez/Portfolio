@@ -1,32 +1,43 @@
 import { useEffect, useRef } from 'react';
-import { logEvent } from '../utils/analytics';
+import { trackEvent } from '../utils/analytics';
 
-export const useSectionTracking = (sectionName: string, threshold: number = 0.5) => {
+export type SectionName =
+  | 'home'
+  | 'about'
+  | 'education'
+  | 'projects'
+  | 'experience'
+  | 'contact';
+
+const viewedSections = new Set<SectionName>();
+
+export const useSectionTracking = (sectionName: SectionName) => {
   const ref = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     const currentRef = ref.current;
+    if (!currentRef || viewedSections.has(sectionName)) return;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          logEvent('Section', 'View', sectionName);
-
+        if (entry.isIntersecting && !viewedSections.has(sectionName)) {
+          viewedSections.add(sectionName);
+          trackEvent('section_view', { section_name: sectionName });
+          observer.disconnect();
         }
       },
-      { threshold }
+      {
+        threshold: 0,
+        rootMargin: '-15% 0px -15% 0px',
+      }
     );
 
-    if (currentRef) {
-      observer.observe(currentRef);
-    }
+    observer.observe(currentRef);
 
     return () => {
-      if (currentRef) {
-        observer.unobserve(currentRef);
-      }
+      observer.disconnect();
     };
-  }, [sectionName, threshold]);
+  }, [sectionName]);
 
   return ref;
 };

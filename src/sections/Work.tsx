@@ -7,7 +7,7 @@ import { useSectionTracking } from '../hooks/useSectionTracking'
 export function Work() {
   const { t, lang } = useLanguage()
   const projects = projectsByLang[lang]
-  const sectionRef = useSectionTracking('Proyectos')
+  const sectionRef = useSectionTracking('projects')
 
   return (
     <section ref={sectionRef} id="proyectos" className="w-full flex flex-col justify-center py-20 sm:py-28">

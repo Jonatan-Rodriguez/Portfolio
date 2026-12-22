@@ -2,12 +2,14 @@ import { FeatherFlourish } from '../components/contact/FeatherFlourish'
 import { ContactForm } from '../components/contact/ContactForm'
 import { AnimatedText } from '../components/shared/AnimatedText'
 import { useLanguage } from '../context/LanguageContext'
+import { useSectionTracking } from '../hooks/useSectionTracking'
 
 export function Contact() {
   const { t } = useLanguage()
+  const sectionRef = useSectionTracking('contact')
 
   return (
-    <section id="contact" className="px-6 py-24 sm:py-32">
+    <section ref={sectionRef} id="contact" className="px-6 py-24 sm:py-32">
       <div className="max-w-xl mx-auto text-center">
         <FeatherFlourish />
 

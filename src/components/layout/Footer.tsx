@@ -2,6 +2,7 @@ import { Heart } from 'lucide-react'
 import { CoffeeMug } from '../contact/CoffeeMug'
 import { useLanguage } from '../../context/LanguageContext'
 import { AnimatedText } from '../shared/AnimatedText'
+import { trackEvent } from '../../utils/analytics'
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -49,6 +50,7 @@ export function Footer() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label="GitHub"
+                  onClick={() => trackEvent('social_click', { network: 'github', location: 'footer' })}
                   className="relative overflow-hidden flex justify-center items-center w-11 h-11 rounded-xl text-ink/70 dark:text-paper/70 bg-white/5 dark:bg-black/10 border border-ink/10 dark:border-paper/10 transition-all duration-300 hover:shadow-lg hover:text-white dark:hover:text-white"
                 >
                   <div className="absolute bottom-0 left-0 w-full h-0 bg-[#24262a] transition-all duration-300 group-hover:h-full z-0"></div>
@@ -75,6 +77,7 @@ export function Footer() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label="LinkedIn"
+                  onClick={() => trackEvent('social_click', { network: 'linkedin', location: 'footer' })}
                   className="relative overflow-hidden flex justify-center items-center w-11 h-11 rounded-xl text-ink/70 dark:text-paper/70 bg-white/5 dark:bg-black/10 border border-ink/10 dark:border-paper/10 transition-all duration-300 hover:shadow-lg hover:text-white dark:hover:text-white"
                 >
                   <div className="absolute bottom-0 left-0 w-full h-0 bg-[#0274b3] transition-all duration-300 group-hover:h-full z-0"></div>
